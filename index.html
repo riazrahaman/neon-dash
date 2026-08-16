@@ -137,8 +137,8 @@
   }
   .chars { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
   .chip {
-    width: 58px; height: 72px; border-radius: 14px; cursor: pointer;
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+    width: 76px; height: 98px; border-radius: 16px; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
     border: 2px solid rgba(160,96,224,.55);
     background: linear-gradient(165deg, #f7f4ff, #d8e3ff);
     box-shadow: 0 3px 0 rgba(160,96,224,.4);
@@ -150,13 +150,13 @@
     box-shadow: 0 0 0 3px rgba(255,224,160,.55), 0 0 22px rgba(190,130,255,.9), 0 4px 0 #6a3aa0;
     transform: translateY(-3px) scale(1.06);
   }
-  .chip .head { width: 24px; height: 24px; border-radius: 50%; background: #f2b28c; position: relative; }
+  .chip .head { width: 34px; height: 34px; border-radius: 50%; background: #f2b28c; position: relative; }
   .chip .head::before {
-    content: ''; position: absolute; left: 50%; top: -3px; transform: translateX(-50%);
-    width: 22px; height: 13px; border-radius: 70% 70% 10% 10%; background: var(--cap);
+    content: ''; position: absolute; left: 50%; top: -4px; transform: translateX(-50%);
+    width: 31px; height: 18px; border-radius: 70% 70% 10% 10%; background: var(--cap);
   }
-  .chip .body { width: 32px; height: 20px; border-radius: 6px; background: linear-gradient(180deg, var(--h2), var(--h3)); box-shadow: 0 2px 6px rgba(0,0,0,.25); }
-  .chip .cname { font-family: 'Courier New', monospace; font-size: 9px; letter-spacing: 1px; color: #2a2a5e; font-weight: 700; }
+  .chip .body { width: 44px; height: 28px; border-radius: 8px; background: linear-gradient(180deg, var(--h2), var(--h3)); box-shadow: 0 2px 6px rgba(0,0,0,.25); }
+  .chip .cname { font-family: 'Courier New', monospace; font-size: 10.5px; letter-spacing: 1px; color: #2a2a5e; font-weight: 700; }
   .power {
     position: absolute; left: 50%; top: 14px; transform: translateX(-50%);
     display: flex; gap: 8px; align-items: center;
@@ -200,7 +200,7 @@
   .menu-char-wrap canvas {
     position: relative;
     display: block;
-    width: clamp(130px, 26vw, 190px);
+    width: clamp(150px, 30vw, 230px);
     height: auto;
   }
   .menu-char-name {
@@ -1866,7 +1866,7 @@
     var armSwing = running ? Math.cos(player.bobT) : 0;
 
     ctx.rotate(glide * 0.09);
-    ctx.scale(1, rolling ? 0.38 : 1);
+    ctx.scale(1.3, rolling ? 0.45 : 1.3);
 
     paintRunnerShape(s, glide, airborne, legSwing, armSwing);
 
@@ -1901,7 +1901,13 @@
     ctx.save();
     ctx.translate(-cx, -h);
 
-    setShadow('rgba(255,120,40,.5)', 12 * s);
+    setShadow('rgba(255,160,60,.8)', 18 * s);
+    ctx.strokeStyle = 'rgba(160,255,255,.75)';
+    ctx.lineWidth = 2.2 * s;
+    ctx.beginPath();
+    ctx.moveTo(0, 60 * s);
+    ctx.lineTo(w * s, 60 * s);
+    ctx.stroke();
 
     drawPlayerLeg(w, h, s, -legSwing, 0);
     drawPlayerLeg(w, h, s, legSwing, 1);
@@ -2057,7 +2063,7 @@
     mctx.restore();
     mctx.save();
     mctx.translate(Wm / 2, Hm - 10);
-    mctx.scale(1.5, 1.5);
+    mctx.scale(1.7, 1.7);
     var t = timeCount;
     var prev = ctx;
     ctx = mctx;
